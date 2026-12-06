@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Maathu — Software Engineering Student &amp; Freelance Web Developer</title>
+  <meta name="description" content="Karunakaran Maathulan (Maathu) — software engineering student and freelance website builder from Sri Lanka. Frontend, backend and mobile development. Open to junior developer, internship and remote roles.">
+  <meta name="author" content="Karunakaran Maathulan">
+  <meta name="theme-color" content="#101827">
+
+  <!-- Open Graph / social sharing.
+       UPDATE the URLs below after you publish (see README.md, "Before you publish"). -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Maathu — Software Engineering Student &amp; Freelance Web Developer">
+  <meta property="og:description" content="Building digital experiences through code, creativity &amp; technology. Explore my projects, skills and experience.">
+  <meta property="og:url" content="https://maathu-24.github.io/maathu-portfolio/">
+  <meta property="og:image" content="https://maathu-24.github.io/maathu-portfolio/assets/images/profile.jpg">
+  <meta property="og:image:alt" content="Portrait of Karunakaran Maathulan">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://maathu-24.github.io/maathu-portfolio/">
+
+  <!-- Favicon -->
+  <link rel="icon" href="assets/images/icons/favicon.svg" type="image/svg+xml">
+
+  <!-- Fonts: Instrument Serif (editorial headings), Inter (body), JetBrains Mono (labels) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Runs before first paint: enables JS-only styles and restores the saved theme (no flash). -->
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.remove('no-js');
+      root.classList.add('js');
+      try {
+        var saved = localStorage.getItem('maathu-theme');
+        if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+      } catch (e) { /* storage unavailable: keep default dark theme */ }
+    })();
+  </script>
+
+<link rel="stylesheet" href="style.css">
+
+  <!-- Structured data for search engines -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Karunakaran Maathulan",
+    "alternateName": "Maathu",
+    "jobTitle": "Software Engineering Student & Freelance Web Developer",
+    "email": "mailto:maathuwork2003@gmail.com",
+    "address": { "@type": "PostalAddress", "addressCountry": "LK" },
+    "sameAs": [
+      "https://github.com/maathu-24",
+      "https://linkedin.com/in/maathu-k"
+    ]
+  }
+  </script>
+</head>
+
+<body>
+  <!-- ============ SVG ICON SPRITE (referenced with <use href="#i-name">) ============ -->
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-code" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></symbol>
+      <symbol id="i-layout" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></symbol>
+      <symbol id="i-server" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="8" rx="2"/><rect x="2" y="13" width="20" height="8" rx="2"/><path d="M6 7h.01M6 17h.01"/></symbol>
+      <symbol id="i-phone-device" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></symbol>
+      <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></symbol>
+      <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></symbol>
+      <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></symbol>
+      <symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></symbol>
+      <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
+      <symbol id="i-arrow-ur" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></symbol>
+      <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
+      <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+      <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-1.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98 1.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2z"/></symbol>
+    </defs>
+  </svg>
+
+  <!-- Page loader (only shown when JavaScript is available) -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader__inner">
+      <span class="loader__brand">Maathu<span class="accent">.</span></span>
+      <span class="loader__bar"></span>
+    </div>
+  </div>
+
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ===================== HEADER / NAVIGATION ===================== -->
+  <header class="site-header" id="site-header">
+    <nav class="nav container" aria-label="Primary">
+      <a class="brand" href="#home" aria-label="Maathu — back to top">Maathu<span class="accent">.</span></a>
+
+      <ul class="nav__links" id="nav-links">
+        <li><a href="#about" data-nav>About</a></li>
+        <li><a href="#skills" data-nav>Skills</a></li>
+        <li><a href="#projects" data-nav>Projects</a></li>
+        <li><a href="#kadesmart" data-nav>KadeSmart</a></li>
+        <li><a href="#experience" data-nav>Experience</a></li>
+        <li><a href="#education" data-nav>Education</a></li>
+        <li><a href="#contact" data-nav>Contact</a></li>
+      </ul>
+
+      <div class="nav__actions">
+        <a class="btn btn--outline btn--sm nav__cv" href="assets/Maathu_CV.pdf" download="Maathu_CV.pdf">
+          <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> Resume
+        </a>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch to light theme">
+          <svg class="icon icon--moon" aria-hidden="true"><use href="#i-moon"/></svg>
+          <svg class="icon icon--sun" aria-hidden="true"><use href="#i-sun"/></svg>
+        </button>
+        <button class="icon-btn menu-toggle" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+          <span class="menu-toggle__bars" aria-hidden="true"><i></i><i></i></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile menu panel -->
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+    <nav aria-label="Mobile">
+      <ul>
+        <li><a href="#about" data-nav><span class="mono">01</span>About</a></li>
+        <li><a href="#skills" data-nav><span class="mono">02</span>Skills</a></li>
+        <li><a href="#projects" data-nav><span class="mono">03</span>Projects</a></li>
+        <li><a href="#kadesmart" data-nav><span class="mono">04</span>KadeSmart</a></li>
+        <li><a href="#experience" data-nav><span class="mono">05</span>Experience</a></li>
+        <li><a href="#education" data-nav><span class="mono">06</span>Education</a></li>
+        <li><a href="#contact" data-nav><span class="mono">09</span>Contact</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn--primary" href="assets/Maathu_CV.pdf" download="Maathu_CV.pdf">
+      <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> Download CV
+    </a>
+  </div>
+
+  <main id="main">
+
+    <!-- ===================== HERO ===================== -->
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <p class="status" data-hero style="--i:0">
+            <span class="status__dot" aria-hidden="true"></span>
+            Available for work — junior, internship &amp; remote roles
+          </p>
+
+          <p class="eyebrow eyebrow--plain" data-hero style="--i:1">Karunakaran Maathulan · Software Engineering Student</p>
+
+          <h1 class="hero__title" id="hero-title" data-hero style="--i:2">
+            Building digital experiences through code, <em>creativity</em> &amp; technology.
+          </h1>
+
+          <p class="hero__intro" data-hero style="--i:3">
+            I’m Maathu — a software engineering student and freelance website builder from Sri Lanka.
+            I design and launch websites for local businesses, work across frontend, backend and mobile
+            development, and I’m curious about AI and emerging technology. I enjoy turning real problems
+            into practical, well-built digital solutions.
+          </p>
+
+          <div class="hero__cta" data-hero style="--i:4">
+            <a class="btn btn--primary" href="assets/Maathu_CV.pdf" download="Maathu_CV.pdf">
+              <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> Download CV
+            </a>
+            <a class="btn btn--outline" href="#projects">
+              View Projects <svg class="icon btn__arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+            </a>
+          </div>
+
+          <ul class="hero__social" data-hero style="--i:5" aria-label="Social profiles">
+            <li><a class="social-link" href="https://github.com/maathu-24" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> GitHub</a></li>
+            <li>
+  <a class="social-link"
+     href="https://www.linkedin.com/in/maathu-k-180869425/"
+     target="_blank"
+     rel="noopener noreferrer">
+    <svg class="icon" aria-hidden="true">
+      <use href="#i-linkedin"/>
+    </svg>
+    LinkedIn
+  </a>
+</li>
+          </ul>
+        </div>
+
+        <figure class="hero__figure" data-hero-figure>
+          <div class="hero__frame">
+            <img src="assets/images/profile.jpg.PNG" width="900" height="1311"
+                 alt="Portrait of Karunakaran Maathulan in a dark suit and tie, arms crossed"
+                 fetchpriority="high" decoding="async">
+          </div>
+          <figcaption class="hero__caption">
+            <span class="mono">Karunakaran Maathulan</span>
+           
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===================== 01 ABOUT ===================== -->
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow"><span class="eyebrow__num">01</span> About</p>
+          <h2 id="about-title">A student engineer who builds for real people.</h2>
+        </header>
+
+        <div class="about__grid">
+          <div class="about__text reveal">
+            <p class="lead">
+              I’m a software engineering student at ICBT Campus and a freelance web developer. I build
+              websites for local businesses — restaurants, dental clinics and product brands — taking
+              each one from first concept to a finished, deployed site.
+            </p>
+            <p>
+              My coursework and personal projects cover the wider stack: responsive interfaces with HTML,
+              CSS, JavaScript and React; REST APIs with Node.js and ASP.NET; databases including MySQL,
+              SQL Server, MongoDB and Firebase; and native Android apps in Java. I plan with UML and
+              flowcharts, and I verify my work with structured testing.
+            </p>
+          
+          </div>
+
+          <aside class="about__aside reveal" style="--d:120ms" aria-label="At a glance">
+            <h3 class="aside-title">At a glance</h3>
+            <dl class="facts">
+             
+              <div><dt>Studying</dt><dd>Higher Diploma in Computer Software Engineering, ICBT Campus (4th semester)</dd></div>
+              <div><dt>Languages</dt><dd>Tamil and English </dd></div>
+              <div><dt>Focus</dt><dd>Web, backend &amp; mobile development and AI </dd></div>
+              <div><dt>Open to</dt><dd>Junior Developer · Frontend · Full-Stack · Junior Web · Internships · Remote</dd></div>
+            </dl>
+          </aside>
+        </div>
+
+        <ul class="pillars">
+          <li class="pillar reveal" style="--d:0ms">
+            <span class="pillar__num mono">A</span>
+            <h3>Built for real businesses</h3>
+            <p>Client websites delivered from concept to deployment, in multiple languages where the audience needs it.</p>
+          </li>
+          <li class="pillar reveal" style="--d:100ms">
+            <span class="pillar__num mono">B</span>
+            <h3>Comfortable across the stack</h3>
+            <p>Frontend, backend, databases and mobile — with object-oriented design, MVC and Agile habits behind them.</p>
+          </li>
+          <li class="pillar reveal" style="--d:200ms">
+            <span class="pillar__num mono">C</span>
+            <h3>Professional and reliable</h3>
+            <p>Experience in insurance and banking environments, where accuracy, communication and discipline matter.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================== 02 SKILLS ===================== -->
+    <section class="section section--alt" id="skills" aria-labelledby="skills-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow"><span class="eyebrow__num">02</span> Technical skills</p>
+          <h2 id="skills-title">The tools I work with.</h2>
+          <p class="section-sub">Listed as I’ve used them in coursework, personal projects and client work. Items marked <span class="basic-tag">Basic</span> are early-stage.</p>
+        </header>
+
+        <div class="skills">
+          <article class="skill-card reveal">
+            <header><span class="skill-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg></span><h3>Programming Languages</h3></header>
+            <ul class="chips">
+              <li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>TypeScript</li><li>Python</li><li>Java</li><li>C++</li><li>SQL</li><li>C# <span class="basic-tag">Basic</span></li>
+            </ul>
+          </article>
+
+          <article class="skill-card reveal" style="--d:80ms">
+            <header><span class="skill-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-layout"/></svg></span><h3>Frontend</h3></header>
+            <ul class="chips">
+              <li>React</li><li>React Native</li><li>Bootstrap</li><li>Tailwind CSS</li><li>Responsive Web Design</li>
+            </ul>
+          </article>
+
+          <article class="skill-card reveal" style="--d:160ms">
+            <header><span class="skill-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-server"/></svg></span><h3>Backend &amp; APIs</h3></header>
+            <ul class="chips">
+              <li>Node.js</li><li>Express.js</li><li>REST APIs</li><li>ASP.NET / Web API</li>
+            </ul>
+          </article>
+
+          <article class="skill-card reveal">
+            <header><span class="skill-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-phone-device"/></svg></span><h3>Mobile Development</h3></header>
+            <ul class="chips">
+              <li>Android (Native Java)</li><li>React Native</li><li>Kotlin <span class="basic-tag">Basic</span></li><li>Flutter <span class="basic-tag">Basic</span></li>
+            </ul>
+          </article>
+
+          <article class="skill-card reveal" style="--d:80ms">
+            <header><span class="skill-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-database"/></svg></span><h3>Databases &amp; Cloud</h3></header>
+            <ul class="chips">
+              <li>MySQL</li><li>SQL Server</li><li>MongoDB Atlas</li><li>Firebase</li><li>Firestore</li><li>Firebase Authentication</li>
+            </ul>
+          </article>
+
+          <article class="skill-card reveal" style="--d:160ms">
+            <header><span class="skill-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-wrench"/></svg></span><h3>Development Tools</h3></header>
+            <ul class="chips">
+              <li>Git</li><li>GitHub</li><li>VS Code</li><li>Android Studio</li><li>NetBeans</li><li>Visual Studio</li><li>Postman</li><li>XAMPP</li>
+            </ul>
+          </article>
+
+          <article class="skill-card skill-card--wide reveal">
+            <header><span class="skill-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg></span><h3>Development Practices</h3></header>
+            <ul class="chips">
+              <li>Object-Oriented Programming</li><li>MVC Architecture</li><li>UML Diagrams</li><li>Software Testing</li><li>Agile / SDLC</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 03 PROJECTS ===================== -->
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow"><span class="eyebrow__num">03</span> Featured projects</p>
+          <h2 id="projects-title">Selected work.</h2>
+          <p class="section-sub">Client websites and academic builds. Repository and demo links appear on each card as soon as they are added.</p>
+        </header>
+
+        <div class="filters reveal" role="group" aria-label="Filter projects by category">
+          <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">All <span class="filter__count" data-count="all"></span></button>
+          <button class="filter" type="button" data-filter="freelance" aria-pressed="false">Freelance <span class="filter__count" data-count="freelance"></span></button>
+          <button class="filter" type="button" data-filter="web" aria-pressed="false">Web <span class="filter__count" data-count="web"></span></button>
+          <button class="filter" type="button" data-filter="mobile" aria-pressed="false">Mobile <span class="filter__count" data-count="mobile"></span></button>
+          <button class="filter" type="button" data-filter="software" aria-pressed="false">Software <span class="filter__count" data-count="software"></span></button>
+        </div>
+
+        <div class="projects" id="project-grid">
+
+  <!-- 1. Bamboo Hut -->
+<article class="project" data-project="bamboo-hut" data-category="freelance web">
+
+  <div class="project__media" data-media>
+    <img
+      src="assets/images/vei-kudil.png.png"
+      alt="Bamboo Hut Restaurant Website"
+      class="project__image"
+      loading="lazy"
+    >
+  </div>
+
+  <div class="project__body">
+
+    <div class="project__meta">
+      <span class="mono">01</span>
+      <span class="tag">Freelance · Restaurant website</span>
+    </div>
+
+    <h3 class="project__title">Bamboo Hut</h3>
+
+    <p class="project__subtitle">
+      Multi-Cuisine Restaurant Website
+      <span lang="ta">(வேய் குடில்)</span>
+    </p>
+
+    <p class="project__desc">
+      A bilingual Tamil and English restaurant website with a modern
+      glassmorphism design, an animated hero section, direct calling
+      and an embedded location map.
+    </p>
+
+    <h4 class="project__label">Key features</h4>
+
+    <ul class="project__features">
+      <li>Bilingual Tamil / English content</li>
+      <li>Animated hero section</li>
+      <li>One-tap direct call button</li>
+      <li>Embedded location map</li>
+    </ul>
+
+    <ul class="chips chips--sm" aria-label="Technologies used">
+      <li>HTML5</li>
+      <li>CSS3</li>
+      <li>JavaScript</li>
+    </ul>
+
+    <div class="project__actions">
+
+      <a class="btn btn--outline btn--sm"
+         href="https://github.com/maathu-24/vei-kudil-website"
+         data-link="github"
+         target="_blank"
+         rel="noopener noreferrer">
+        <svg class="icon" aria-hidden="true">
+          <use href="#i-github"/>
+        </svg>
+        GitHub Repository
+      </a>
+
+      <a class="btn btn--primary btn--sm"
+         href="https://maathu-24.github.io/vei-kudil-website/"
+         data-link="demo"
+         target="_blank"
+         rel="noopener noreferrer">
+        Live Demo
+        <svg class="icon" aria-hidden="true">
+          <use href="#i-arrow-ur"/>
+        </svg>
+      </a>
+
+    </div>
+  </div>
+</article>
+
+          <!-- 2. Family Care -->
+<article class="project" data-project="familycare" data-category="freelance web">
+  <div class="project__media" data-media>
+    <img
+      src="assets/images/familycare.png.png"
+      alt="Family Care Dental Clinic Website"
+      class="project__image"
+      loading="lazy"
+    >
+  </div>
+
+  <div class="project__body">
+    <div class="project__meta">
+      <span class="mono">02</span>
+      <span class="tag">Freelance · Healthcare website</span>
+    </div>
+
+    <h3 class="project__title">Family Care</h3>
+    <p class="project__subtitle">Dental Clinic Website</p>
+
+    <p class="project__desc">
+      A modern dental clinic website with multilingual support in Tamil,
+      Sinhala and English, service galleries, doctor information and
+      convenient call-to-book appointments.
+    </p>
+
+    <h4 class="project__label">Key features</h4>
+    <ul class="project__features">
+      <li>Three-language switcher (Tamil, Sinhala, English)</li>
+      <li>Service galleries and doctor information</li>
+      <li>Call-to-book appointment button</li>
+      <li>Modern responsive glassmorphism UI</li>
+    </ul>
+
+    <ul class="chips chips--sm" aria-label="Technologies used">
+      <li>HTML5</li>
+      <li>CSS3</li>
+      <li>JavaScript</li>
+    </ul>
+
+   <div class="project__actions">
+
+  <a class="btn btn--outline btn--sm"
+     href="YOUR_FAMILYCARE_GITHUB_URL"
+     data-link="github"
+     target="_blank"
+     rel="noopener noreferrer">
+    <svg class="icon" aria-hidden="true">
+      <use href="#i-github"/>
+    </svg>
+    GitHub Repository
+  </a>
+
+  <a class="btn btn--primary btn--sm"
+     href="https://maathu-24.github.io/FamilyCare/"
+     data-link="demo"
+     target="_blank"
+     rel="noopener noreferrer">
+    Live Demo
+    <svg class="icon" aria-hidden="true">
+      <use href="#i-arrow-ur"/>
+    </svg>
+  </a>
+
+</div>
+  </div>
+</article>
+<!-- 3. Safe Care -->
+<article class="project" data-project="safecare" data-category="freelance web">
+  <div class="project__media" data-media>
+    <img
+      src="assets/images/safecare.png.png"
+      alt="Safe Care Dental Clinic Website"
+      class="project__image"
+      loading="lazy"
+    >
+  </div>
+
+  <div class="project__body">
+    <div class="project__meta">
+      <span class="mono">03</span>
+      <span class="tag">Freelance · Healthcare website</span>
+    </div>
+
+    <h3 class="project__title">Safe Care</h3>
+    <p class="project__subtitle">Dental Clinic Website</p>
+
+    <p class="project__desc">
+      A professional dental clinic website designed to present clinic
+      services, doctor information and appointment options with
+      multilingual support in Tamil, Sinhala and English.
+    </p>
+
+    <h4 class="project__label">Key features</h4>
+    <ul class="project__features">
+      <li>Three-language switcher (Tamil, Sinhala, English)</li>
+      <li>Dental services and treatment information</li>
+      <li>Call-to-book appointment button</li>
+      <li>Modern responsive glassmorphism UI</li>
+    </ul>
+
+    <ul class="chips chips--sm" aria-label="Technologies used">
+      <li>HTML5</li>
+      <li>CSS3</li>
+      <li>JavaScript</li>
+    </ul>
+
+    <div class="project__actions">
+
+  <a class="btn btn--outline btn--sm"
+     href="YOUR_SAFECARE_GITHUB_URL"
+     data-link="github"
+     target="_blank"
+     rel="noopener noreferrer">
+    <svg class="icon" aria-hidden="true">
+      <use href="#i-github"/>
+    </svg>
+    GitHub Repository
+  </a>
+
+  <a class="btn btn--primary btn--sm"
+     href="https://maathu-24.github.io/safe-care/"
+     data-link="demo"
+     target="_blank"
+     rel="noopener noreferrer">
+    Live Demo
+    <svg class="icon" aria-hidden="true">
+      <use href="#i-arrow-ur"/>
+    </svg>
+  </a>
+
+</div>
+  </div>
+</article>
+
+<!-- 4. GlobeTrek Adventures -->
+<article class="project" data-project="globetrek" data-category="web">
+
+  <div class="project__media" data-media>
+    <img
+      src="assets/images/GlobeTrek.png"
+      alt="GlobeTrek Adventures Travel and Tourism Platform"
+      class="project__image"
+      loading="lazy"
+    >
+  </div>
+
+  <div class="project__body">
+
+    <div class="project__meta">
+      <span class="mono">04</span>
+      <span class="tag">Academic · Web platform · 2026</span>
+    </div>
+
+    <h3 class="project__title">GlobeTrek Adventures</h3>
+
+    <p class="project__subtitle">
+      Travel &amp; Tourism Booking Platform
+    </p>
+
+    <p class="project__desc">
+      A travel platform with three user roles — customer, agency staff
+      and administrator — designed after competitor analysis of similar
+      travel websites.
+    </p>
+
+    <h4 class="project__label">Key features</h4>
+
+    <ul class="project__features">
+      <li>Role-based access: customer, staff, administrator</li>
+      <li>Package browsing and search</li>
+      <li>User registration with input validation</li>
+      <li>Enquiry submission</li>
+    </ul>
+
+    <ul class="chips chips--sm" aria-label="Technologies used">
+      <li>HTML5</li>
+      <li>CSS3</li>
+      <li>JavaScript</li>
+      <li>Firebase</li>
+    </ul>
+
+    <div class="project__actions">
+
+      <a class="btn btn--outline btn--sm"
+         href="https://github.com/maathu-24/GlobeTrek-website"
+         data-link="github"
+         target="_blank"
+         rel="noopener noreferrer">
+        <svg class="icon" aria-hidden="true">
+          <use href="#i-github"/>
+        </svg>
+        GitHub Repository
+      </a>
+
+      <a class="btn btn--primary btn--sm is-disabled"
+   href="#"
+   aria-disabled="true"
+   title="This project requires a local database">
+  Local Project
+</a>
+
+    </div>
+  </div>
+</article>
+         <!-- 5. PrintXpress -->
+<article class="project" data-project="printxpress" data-category="mobile">
+
+  <div class="project__media" data-media>
+    <img
+      src="assets/images/printx.png"
+      alt="PrintXpress On-Demand Printing Service App"
+      class="project__image"
+      loading="lazy"
+    >
+  </div>
+
+  <div class="project__body">
+
+    <div class="project__meta">
+      <span class="mono">05</span>
+      <span class="tag">Academic · Android app · 2026</span>
+    </div>
+
+    <h3 class="project__title">PrintXpress</h3>
+    <p class="project__subtitle">On-Demand Printing Service App</p>
+
+    <p class="project__desc">
+      A native Android application for browsing print products,
+      uploading designs and placing pickup or delivery orders,
+      with order updates delivered as notifications.
+    </p>
+
+    <h4 class="project__label">Key features</h4>
+
+    <ul class="project__features">
+      <li>Product browsing and design uploads</li>
+      <li>Order placement and status tracking</li>
+      <li>User authentication</li>
+      <li>Notifications for order updates and promotions</li>
+    </ul>
+
+    <ul class="chips chips--sm" aria-label="Technologies used">
+      <li>Kotlin</li>
+      <li>XML</li>
+      <li>Firebase</li>
+      <li>MVVM</li>
+    </ul>
+
+    <div class="project__actions">
+
+      <a class="btn btn--outline btn--sm"
+         href="https://github.com/maathu-24/PrintX-App"
+         data-link="github"
+         target="_blank"
+         rel="noopener noreferrer">
+
+        <svg class="icon" aria-hidden="true">
+          <use href="#i-github"/>
+        </svg>
+        GitHub Repository
+      </a>
+
+      <a class="btn btn--primary btn--sm is-disabled"
+         data-link="demo"
+         aria-disabled="true"
+         title="Android application – no live demo available">
+
+        Live Demo
+
+        <svg class="icon" aria-hidden="true">
+          <use href="#i-arrow-ur"/>
+        </svg>
+
+        <span class="btn__soon">Soon</span>
+      </a>
+
+    </div>
+
+  </div>
+</article>
+
+       <!-- 6. Sweet Cupcake Shop -->
+<article class="project" data-project="sweet-cupcake" data-category="software">
+
+  <div class="project__media" data-media>
+    <img
+      src="assets/images/cupcake.png"
+      alt="Sweet Cupcake Shop POS and Inventory Management System"
+      class="project__image"
+      loading="lazy"
+    >
+  </div>
+
+  <div class="project__body">
+              <div class="project__meta"><span class="mono">06</span><span class="tag">Academic · Java application</span></div>
+              <h3 class="project__title">Sweet Cupcake Shop</h3>
+              <p class="project__subtitle">POS &amp; Inventory Management System</p>
+              <p class="project__desc">A Java-based bakery management system with Manager and Cashier roles, built on object-oriented principles and modelled in UML before development.</p>
+              <h4 class="project__label">Key features</h4>
+              <ul class="project__features">
+                <li>Role-based Manager / Cashier hierarchy</li>
+                <li>Inheritance, encapsulation, abstraction, polymorphism</li>
+                <li>UML use case, class and sequence diagrams</li>
+                <li>File-based data persistence</li>
+              </ul>
+              <ul class="chips chips--sm" aria-label="Technologies used"><li>Java</li><li>OOP</li><li>UML</li></ul>
+              <div class="project__actions">
+                <a class="btn btn--outline btn--sm is-disabled" data-link="github" aria-disabled="true"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> GitHub Repository <span class="btn__soon">Soon</span></a>
+                <a class="btn btn--primary btn--sm is-disabled" data-link="demo" aria-disabled="true">Live Demo <svg class="icon" aria-hidden="true"><use href="#i-arrow-ur"/></svg> <span class="btn__soon">Soon</span></a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 7. Genius Books -->
+          <article class="project" data-project="genius-books" data-category="software">
+            <<div class="project__media" data-media>
+  <img
+    src="assets/images/Genius.png"
+    alt="Genius Books Bookshop Management System"
+    class="project__image"
+    loading="lazy"
+  >
+</div>
+              <div class="project__meta"><span class="mono">07</span><span class="tag">Academic · C++ console app · 2025</span></div>
+              <h3 class="project__title">Genius Books</h3>
+              <p class="project__subtitle">Bookshop Management System</p>
+              <p class="project__desc">A menu-driven C++ application for bookshop inventory and sales, planned with flowcharts and verified with a structured test plan and user acceptance testing.</p>
+              <h4 class="project__label">Key features</h4>
+              <ul class="project__features">
+                <li>User authentication</li>
+                <li>Inventory management and sales processing</li>
+                <li>File storage with backup</li>
+                <li>Input validation and error handling</li>
+              </ul>
+              <ul class="chips chips--sm" aria-label="Technologies used"><li>C++</li><li>File I/O</li><li>Flowcharts</li></ul>
+              <div class="project__actions">
+                <a class="btn btn--outline btn--sm is-disabled" data-link="github" aria-disabled="true"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> GitHub Repository <span class="btn__soon">Soon</span></a>
+                <a class="btn btn--primary btn--sm is-disabled" data-link="demo" aria-disabled="true">Live Demo <svg class="icon" aria-hidden="true"><use href="#i-arrow-ur"/></svg> <span class="btn__soon">Soon</span></a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 04 KADESMART ===================== -->
+    <section class="section kade" id="kadesmart" aria-labelledby="kade-title">
+      <div class="container">
+        <header class="kade__head reveal">
+          <p class="eyebrow"><span class="eyebrow__num">04</span> Current major project</p>
+          <p class="badge"><span class="status__dot" aria-hidden="true"></span> Currently in development</p>
+          <h2 class="kade__title" id="kade-title">KadeSmart</h2>
+          <p class="kade__sub">Smart Credit &amp; Shop Management Application</p>
+          <p class="kade__lead">
+            A mobile app being built to help small grocery shop owners manage customer credit records
+            and everyday shop operations — in one simple place. Planned with Flutter for Android and iOS.
+          </p>
+        </header>
+
+        <!-- Screenshot area: filled from the KADESMART config in js/script.js -->
+        <div class="kade__screens reveal" id="kade-screens" aria-label="Application screens (coming soon)">
+          <figure class="phone" data-screen="0"><div class="phone__screen"><span class="mono">Screen 01</span><span>Coming soon</span></div></figure>
+          <figure class="phone phone--lift" data-screen="1"><div class="phone__screen"><span class="mono">Screen 02</span><span>Coming soon</span></div></figure>
+          <figure class="phone" data-screen="2"><div class="phone__screen"><span class="mono">Screen 03</span><span>Coming soon</span></div></figure>
+        </div>
+
+        <div class="kade__grid">
+          <article class="kade-card reveal">
+            <h3><span class="mono">01</span> Overview</h3>
+            <p>KadeSmart is a credit and shop-management app for small neighbourhood grocery shops (“kades”). It focuses on two things: keeping an accurate record of what each customer owes, and making day-to-day shop management simpler.</p>
+          </article>
+
+          <article class="kade-card reveal" style="--d:80ms">
+            <h3><span class="mono">02</span> The problem it aims to solve</h3>
+            <p>Many small shops record customer credit in paper notebooks. Entries can be lost, balances are hard to confirm, and time goes into chasing and re-checking records. KadeSmart aims to replace the notebook with a clear, reliable digital record.</p>
+          </article>
+
+          <article class="kade-card reveal" style="--d:160ms">
+            <h3><span class="mono">03</span> Target users</h3>
+            <ul class="plain-list">
+              <li>Small grocery shop owners and their staff</li>
+              <li>Shops that sell on credit to regular customers</li>
+              <li>Non-technical users — so the interface must stay simple</li>
+            </ul>
+          </article>
+
+          <article class="kade-card kade-card--features reveal">
+            <h3><span class="mono">04</span> Planned features <span class="pill">Planned — not yet implemented</span></h3>
+            <div class="feature-cols">
+              <div>
+                <h4>Customer credit management</h4>
+                <ul class="plain-list">
+                  <li>Customer profiles and contact details</li>
+                  <li>Recording credit purchases and repayments</li>
+                  <li>Running balance for every customer</li>
+                  <li>Overview of outstanding credit</li>
+                  <li>Transaction history</li>
+                </ul>
+              </div>
+              <div>
+                <h4>Shop management</h4>
+                <ul class="plain-list">
+                  <li>Daily shop records and summaries</li>
+                  <li>Simple reports for the owner</li>
+                  <li>Offline-first use with local storage</li>
+                  <li>Backup and export of shop data</li>
+                </ul>
+              </div>
+            </div>
+            <p class="fineprint">The scope may change as the design is finalised.</p>
+          </article>
+
+          <article class="kade-card reveal" style="--d:80ms">
+            <h3><span class="mono">05</span> Technology stack</h3>
+            <ul class="chips">
+              <li>Flutter</li><li>Dart</li><li>SQLite <span class="basic-tag">Planned</span></li><li>Android</li><li>iOS</li>
+            </ul>
+          </article>
+
+          <article class="kade-card kade-card--status reveal">
+            <h3><span class="mono">06</span> Development status</h3>
+            <ol class="steps">
+              <li class="step step--done"><span class="step__dot"></span><div><strong>Concept &amp; problem definition</strong><span>Complete</span></div></li>
+              <li class="step step--done"><span class="step__dot"></span><div><strong>Requirements</strong><span>Drafted</span></div></li>
+              <li class="step step--now"><span class="step__dot"></span><div><strong>Design &amp; development</strong><span>In progress</span></div></li>
+              <li class="step"><span class="step__dot"></span><div><strong>Testing</strong><span>Upcoming</span></div></li>
+              <li class="step"><span class="step__dot"></span><div><strong>Release</strong><span>Upcoming</span></div></li>
+            </ol>
+          </article>
+
+          <article class="kade-card reveal" style="--d:80ms">
+            <h3><span class="mono">07</span> Future vision</h3>
+            <p>Ideas I’m considering — not commitments:</p>
+            <ul class="plain-list">
+              <li>Tamil, Sinhala and English interface</li>
+              <li>Optional cloud backup and multi-device sync</li>
+              <li>Reminders for outstanding balances</li>
+              <li>Simple business insights, with AI-assisted features explored later</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="kade__actions reveal">
+          <a class="btn btn--outline is-disabled" data-link="kade-github" aria-disabled="true"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> GitHub Repository <span class="btn__soon">Soon</span></a>
+          <a class="btn btn--primary is-disabled" data-link="kade-demo" aria-disabled="true">Live Demo <svg class="icon" aria-hidden="true"><use href="#i-arrow-ur"/></svg> <span class="btn__soon">Soon</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 05 EXPERIENCE ===================== -->
+    <section class="section" id="experience" aria-labelledby="exp-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow"><span class="eyebrow__num">05</span> Professional experience</p>
+          <h2 id="exp-title">Where I’ve worked.</h2>
+        </header>
+
+        <ol class="timeline">
+          <li class="tl-item reveal">
+            <span class="tl-item__node" aria-hidden="true"></span>
+            <p class="tl-item__when mono">Ongoing</p>
+            <div class="tl-item__card">
+              <h3>Freelance Website Builder / Web Developer</h3>
+              <p class="tl-item__org">Remote</p>
+              <ul class="plain-list">
+                <li>Design and develop websites for local business clients.</li>
+                <li>Take projects from initial concept to a finished, deployed website.</li>
+                <li>Build responsive, user-friendly sites.</li>
+              </ul>
+            </div>
+          </li>
+       
+          <li class="tl-item reveal">
+            <span class="tl-item__node" aria-hidden="true"></span>
+            <p class="tl-item__when mono">3 months</p>
+            <div class="tl-item__card">
+              <h3>Banking Sector — Trainee / Support Role</h3>
+              <p class="tl-item__org">Banking environment</p>
+              <ul class="plain-list">
+                <li>Hands-on exposure to a professional banking environment.</li>
+                <li>Developed communication, discipline and teamwork.</li>
+              </ul>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===================== 06 EDUCATION ===================== -->
+    <section class="section section--alt" id="education" aria-labelledby="edu-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow"><span class="eyebrow__num">06</span> Education</p>
+          <h2 id="edu-title">Academic background.</h2>
+        </header>
+
+        <ol class="edu">
+          <li class="edu-item reveal">
+            <span class="edu-item__node" aria-hidden="true"></span>
+            <p class="edu-item__tag mono">Previous</p>
+            <h3>Mu/Vidyanantha College</h3>
+            <p>Grade 6 to G.C.E. Advanced Level (2024).</p>
+          </li>
+          <li class="edu-item edu-item--current reveal" style="--d:100ms">
+            <span class="edu-item__node" aria-hidden="true"></span>
+            <p class="edu-item__tag mono">Current</p>
+            <h3>Higher Diploma in Computer Software Engineering (HDCSE)</h3>
+            <p>ICBT Campus — currently in the 4th semester.</p>
+          </li>
+          <li class="edu-item edu-item--future reveal" style="--d:200ms">
+            <span class="edu-item__node" aria-hidden="true"></span>
+            <p class="edu-item__tag mono">Future goal</p>
+            <h3>Computer Science &amp; Artificial Intelligence</h3>
+            <p>A degree I plan to pursue next. Not yet started.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===================== 07 EXPLORING WHAT'S NEXT ===================== -->
+    <section class="section" id="exploring" aria-labelledby="next-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow"><span class="eyebrow__num">07</span> AI &amp; continuous learning</p>
+          <h2 id="next-title">Exploring What’s Next</h2>
+          <p class="section-sub">Areas I’m learning about and want to build with — an ongoing interest, not professional AI engineering experience.</p>
+        </header>
+
+        <ul class="interests">
+          <li class="interest reveal"><span class="mono">01</span><h3>Artificial Intelligence</h3><p>Understanding how intelligent systems work and where they fit into everyday software.</p></li>
+          <li class="interest reveal" style="--d:60ms"><span class="mono">02</span><h3>Machine Learning</h3><p>Learning how models improve from data, and what that means for real applications.</p></li>
+          <li class="interest reveal" style="--d:120ms"><span class="mono">03</span><h3>Generative AI</h3><p>Following how generative tools are changing the way software is designed and built.</p></li>
+          <li class="interest reveal"><span class="mono">04</span><h3>AI-powered applications</h3><p>Thinking about practical apps where AI can make ordinary tasks simpler.</p></li>
+          <li class="interest reveal" style="--d:60ms"><span class="mono">05</span><h3>Modern software engineering</h3><p>Strengthening fundamentals — architecture, testing and clean, maintainable code.</p></li>
+          <li class="interest reveal" style="--d:120ms"><span class="mono">06</span><h3>Emerging technologies</h3><p>Staying curious about new tools and platforms, and learning them quickly.</p></li>
+        </ul>
+
+        <blockquote class="ambition reveal">
+          <p>My ambition is to combine solid software engineering with AI — building practical applications that use intelligence to solve everyday problems.</p>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- ===================== 08 ACHIEVEMENTS & PERSONAL SKILLS ===================== -->
+    <section class="section section--alt" id="achievements" aria-labelledby="ach-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow"><span class="eyebrow__num">08</span> Achievements &amp; personal skills</p>
+          <h2 id="ach-title">Beyond the keyboard.</h2>
+        </header>
+
+        <div class="ach__grid">
+          <div class="reveal">
+            <h3 class="aside-title">Achievements</h3>
+            <ul class="ach-list">
+              <li><svg class="icon" aria-hidden="true"><use href="#i-trophy"/></svg><div><strong>Chess</strong><span>3rd place, Provincial level (twice)</span></div></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-trophy"/></svg><div><strong>Table Tennis</strong><span>3rd place, Provincial level</span></div></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-trophy"/></svg><div><strong>Cricket</strong><span>Active competitive player</span></div></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-trophy"/></svg><div><strong>Volleyball &amp; Football</strong><span>Inter-school and provincial-level team player</span></div></li>
+            </ul>
+          </div>
+
+          <div class="reveal" style="--d:100ms">
+            <h3 class="aside-title">Soft skills</h3>
+            <ul class="chips chips--lg">
+              <li>Problem Solving</li><li>Communication</li><li>Teamwork</li><li>Time Management</li><li>Adaptability</li><li>Quick Learning</li>
+            </ul>
+            <h3 class="aside-title aside-title--spaced">Languages</h3>
+            <ul class="chips chips--lg">
+              <li>Tamil <span class="basic-tag"></span></li><li>English </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+   <!-- ===================== 09 CONTACT ===================== -->
+<section class="section contact" id="contact" aria-labelledby="contact-title">
+  <div class="container">
+
+    <header class="contact__head reveal">
+      <p class="eyebrow"><span class="eyebrow__num">09</span> Contact</p>
+
+      <h2 id="contact-title" class="contact__title">
+        Let’s Build Something <em>Meaningful</em> Together.
+      </h2>
+
+      <p class="section-sub">
+        Looking for a junior developer, frontend or full-stack teammate,
+        an intern, or someone to build your website? I’d be glad to hear from you.
+      </p>
+    </header>
+
+    <div class="contact__grid">
+
+      <!-- Contact Information -->
+      <div class="contact__info reveal">
+
+        <ul class="contact-list">
+
+          <li>
+            <svg class="icon" aria-hidden="true">
+              <use href="#i-mail"/>
+            </svg>
+            <div>
+              <span class="label">Email</span>
+              <a href="mailto:maathuwork2003@gmail.com" id="email-link">
+                maathuwork2003@gmail.com
+              </a>
+              <button class="copy-btn" id="copy-email" type="button">
+                <svg class="icon" aria-hidden="true">
+                  <use href="#i-copy"/>
+                </svg>
+                <span>Copy</span>
+              </button>
+            </div>
+          </li>
+
+          <li>
+            <svg class="icon" aria-hidden="true">
+              <use href="#i-phone"/>
+            </svg>
+            <div>
+              <span class="label">Phone</span>
+              <a href="tel:+94768303392">076 830 3392</a>
+            </div>
+          </li>
+
+          <li>
+            <svg class="icon" aria-hidden="true">
+              <use href="#i-linkedin"/>
+            </svg>
+            <div>
+              <span class="label">LinkedIn</span>
+              <a href="https://www.linkedin.com/in/maathu-k-180869425/"
+                 target="_blank"
+                 rel="noopener noreferrer">
+                linkedin.com/in/maathu-k
+              </a>
+            </div>
+          </li>
+
+          <li>
+            <svg class="icon" aria-hidden="true">
+              <use href="#i-github"/>
+            </svg>
+            <div>
+              <span class="label">GitHub</span>
+              <a href="https://github.com/maathu-24"
+                 target="_blank"
+                 rel="noopener noreferrer">
+                github.com/maathu-24
+              </a>
+            </div>
+          </li>
+
+        </ul>
+
+        <a class="btn btn--outline"
+           href="assets/Maathu_CV.pdf"
+           download="Maathu_CV.pdf">
+
+          <svg class="icon" aria-hidden="true">
+            <use href="#i-download"/>
+          </svg>
+          Download Resume
+        </a>
+
+      </div>
+
+      <!-- WhatsApp Contact Form -->
+      <form class="form reveal"
+            id="contact-form"
+            style="--d:100ms"
+            aria-labelledby="form-title">
+
+        <h3 id="form-title" class="form__title">
+          Send a WhatsApp Message
+        </h3>
+
+        <div class="field">
+          <label for="f-name">Name</label>
+          <input id="f-name"
+                 name="name"
+                 type="text"
+                 autocomplete="name"
+                 required
+                 >
+        </div>
+
+        <div class="field">
+          <label for="f-email">Email</label>
+          <input id="f-email"
+                 name="email"
+                 type="email"
+                 autocomplete="email"
+                 required>
+        </div>
+
+        <div class="field">
+          <label for="f-subject">Subject</label>
+          <input id="f-subject"
+                 name="subject"
+                 type="text"
+                 required
+                 >
+        </div>
+
+        <div class="field">
+          <label for="f-message">Message</label>
+          <textarea id="f-message"
+                    name="message"
+                    rows="5"
+                    required
+                    ></textarea>
+        </div>
+
+        <button class="btn btn--primary" type="submit">
+          <i class="fab fa-whatsapp" aria-hidden="true"></i>
+          Send via WhatsApp
+          <svg class="icon btn__arrow" aria-hidden="true">
+            <use href="#i-arrow-right"/>
+          </svg>
+        </button>
+
+        <p class="form__note">
+          Your message will open directly in WhatsApp.
+          Review your message and click Send to contact me.
+        </p>
+
+        <p class="form__status"
+           id="form-status"
+           role="status"
+           aria-live="polite"></p>
+
+      </form>
+
+    </div>
+  </div>
+</section>
+
+  <!-- ===================== FOOTER ===================== -->
+<footer class="site-footer">
+  <div class="container footer__inner">
+    <div>
+      <a class="brand" href="#home">Maathu<span class="accent">.</span></a>
+      <p class="footer__tag">Software Engineering Student · Freelance Website Builder</p>
+    </div>
+
+    <ul class="footer__links" aria-label="Footer">
+      <li><a href="https://github.com/maathu-24" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/maathu-k-180869425/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+      <li><a href="mailto:maathuwork2003@gmail.com">Email</a></li>
+      <li><a href="assets/Maathu_CV.pdf" download="Maathu_CV.pdf">Resume</a></li>
+    </ul>
+
+    <p class="footer__copy">
+      © <span id="year">2026</span> Karunakaran Maathulan. Designed &amp; built by Maathu.
+    </p>
+  </div>
+</footer>
+
+<button class="to-top" id="to-top" type="button" aria-label="Back to top">
+  <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg>
+</button>
+
+<script src="script.js" defer></script>
+</body>
+</html>
