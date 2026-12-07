@@ -85,33 +85,52 @@
 
   // Enables the scroll-reveal / hero entrance styles (see CSS section 18)
   root.classList.add('reveal-ready');
+/* =========================================================
+   PREMIUM PAGE LOADER
+   ========================================================= */
 
-  /* ======================================================================
-     3. PAGE LOADER
-     ====================================================================== */
-  (function initLoader() {
-    var loader = $('#loader');
-    var started = performance.now();
-    var MIN_VISIBLE = prefersReducedMotion ? 0 : 700; // ms — keeps the loader from flashing
-    var done = false;
+(function initLoader() {
 
-    function finish() {
-      if (done) return;
-      done = true;
-      root.classList.add('is-loaded');
-      if (loader) setTimeout(function () { loader.remove(); }, 900);
+  var loader = $('#loader');
+  var started = performance.now();
+
+  var MIN_VISIBLE = prefersReducedMotion ? 0 : 1200;
+
+  var done = false;
+
+  function finish() {
+
+    if (done) return;
+
+    done = true;
+
+    root.classList.add('is-loaded');
+
+    if (loader) {
+      setTimeout(function () {
+        loader.remove();
+      }, 900);
     }
+  }
 
-    function onReady() {
-      var wait = Math.max(0, MIN_VISIBLE - (performance.now() - started));
-      setTimeout(finish, wait);
-    }
+  function onReady() {
 
-    if (document.readyState === 'complete') onReady();
-    else window.addEventListener('load', onReady);
+    var elapsed = performance.now() - started;
 
-    setTimeout(finish, 3000); // fail-safe if a resource is slow
-  })();
+    var wait = Math.max(0, MIN_VISIBLE - elapsed);
+
+    setTimeout(finish, wait);
+  }
+
+  if (document.readyState === 'complete') {
+    onReady();
+  } else {
+    window.addEventListener('load', onReady);
+  }
+
+  setTimeout(finish, 5000);
+
+})();
 
   /* ======================================================================
      4. THEME TOGGLE (dark default, light optional, remembered per browser)
@@ -156,7 +175,7 @@ apply(savedTheme === 'light' ? 'light' : 'dark');
     function update() {
       var y = window.scrollY || window.pageYOffset;
       if (header) header.classList.toggle('is-scrolled', y > 12);
-      if (toTop) toTop.classList.toggle('is-visible', y > 700);
+      if (toTop) toTop.classList.toggle('is-visible', y > 300);
       ticking = false;
     }
     window.addEventListener('scroll', function () {
@@ -338,13 +357,16 @@ document.addEventListener('keydown', function (e) {
       loadImage($('[data-media]', card), $('[data-media]', card), cfg.screenshot, title + ' project screenshot');
     });
 
-    // KadeSmart links + phone screenshots
-    activateLink($('[data-link="kade-github"]'), KADESMART.github, 'Repository link');
-    activateLink($('[data-link="kade-demo"]'), KADESMART.demo, 'Live demo link');
-    $$('.phone[data-screen]').forEach(function (phone) {
-      var src = (KADESMART.screenshots || [])[Number(phone.getAttribute('data-screen'))];
-      loadImage($('.phone__screen', phone), phone, src, 'KadeSmart app screen ' + (Number(phone.getAttribute('data-screen')) + 1));
-    });
+   // KadeSmart links + phone screenshots
+if (typeof KADESMART !== 'undefined') {
+  activateLink($('[data-link="kade-github"]'), KADESMART.github, 'Repository link');
+  activateLink($('[data-link="kade-demo"]'), KADESMART.demo, 'Live demo link');
+
+  $$('.phone[data-screen]').forEach(function (phone) {
+    var src = (KADESMART.screenshots || [])[Number(phone.getAttribute('data-screen'))];
+    loadImage($('.phone__screen', phone), phone, src, 'KadeSmart app screen ' + (Number(phone.getAttribute('data-screen')) + 1));
+  });
+}
 
     // Filtering
     var buttons = $$('.filter');
@@ -492,12 +514,12 @@ document.addEventListener('keydown', function (e) {
   /* ======================================================================
      9. BACK-TO-TOP & FOOTER YEAR
      ====================================================================== */
-  if (toTop) {
-    toTop.addEventListener('click', function () {
-      window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
-    });
-  }
-
+if (toTop) {
+  toTop.addEventListener('click', function (e) {
+    e.preventDefault();
+    window.scrollTo(0, 0);
+  });
+}
   var year = $('#year');
   if (year) year.textContent = new Date().getFullYear();
 })();
@@ -537,6 +559,740 @@ document.addEventListener('keydown', function (e) {
 
     window.open(whatsappURL, '_blank', 'noopener,noreferrer');
 
+  });
+
+})();
+/* =========================================
+   PREMIUM CUSTOM CURSOR + SPOTLIGHT
+========================================= */
+
+(function initPremiumCursor() {
+  if (
+    window.matchMedia('(pointer: coarse)').matches ||
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  ) return;
+
+  const cursor = document.createElement('div');
+  cursor.className = 'custom-cursor';
+  document.body.appendChild(cursor);
+
+  document.addEventListener('mousemove', function (e) {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top = e.clientY + 'px';
+
+    document.documentElement.style.setProperty(
+      '--spot-x', e.clientX + 'px'
+    );
+    document.documentElement.style.setProperty(
+      '--spot-y', e.clientY + 'px'
+    );
+  });
+
+  document.addEventListener('mouseover', function (e) {
+    if (e.target.closest('a, button, input, textarea')) {
+      cursor.classList.add('cursor-hover');
+    } else {
+      cursor.classList.remove('cursor-hover');
+    }
+  });
+})();
+/* =========================================
+   MAGNETIC BUTTON EFFECT
+========================================= */
+
+(function initMagneticButtons() {
+  if (
+    window.matchMedia('(pointer: coarse)').matches ||
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  ) return;
+
+  document.querySelectorAll('.btn').forEach(function (button) {
+    button.addEventListener('mousemove', function (e) {
+      const rect = button.getBoundingClientRect();
+      const x = e.clientX - rect.left - rect.width / 2;
+      const y = e.clientY - rect.top - rect.height / 2;
+
+      button.style.transform =
+        `translate(${x * 0.12}px, ${y * 0.12}px)`;
+    });
+
+    button.addEventListener('mouseleave', function () {
+      button.style.transform = '';
+    });
+  });
+})();
+/* =========================================
+   ADVANCED 3D PROJECT CARD TILT
+========================================= */
+
+(function initProjectTilt() {
+  if (
+    window.matchMedia('(pointer: coarse)').matches ||
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  ) return;
+
+  document.querySelectorAll('.project').forEach(function (card) {
+    card.addEventListener('mousemove', function (e) {
+      const rect = card.getBoundingClientRect();
+
+      const x = (e.clientX - rect.left) / rect.width;
+      const y = (e.clientY - rect.top) / rect.height;
+
+      const rotateY = (x - 0.5) * 10;
+      const rotateX = (0.5 - y) * 10;
+
+      card.style.setProperty('--rotate-x', rotateX + 'deg');
+      card.style.setProperty('--rotate-y', rotateY + 'deg');
+    });
+
+    card.addEventListener('mouseleave', function () {
+      card.style.setProperty('--rotate-x', '0deg');
+      card.style.setProperty('--rotate-y', '0deg');
+    });
+  });
+})();
+/* =========================================
+   ANIMATED HERO PARTICLES
+========================================= */
+
+(function initParticles() {
+  const hero = document.querySelector('.hero');
+
+  if (!hero || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    return;
+  }
+
+  const canvas = document.createElement('canvas');
+  canvas.className = 'hero-particles';
+  canvas.setAttribute('aria-hidden', 'true');
+  hero.prepend(canvas);
+
+  const ctx = canvas.getContext('2d');
+  let particles = [];
+  let animationFrame;
+  let width = 0;
+  let height = 0;
+
+  function resize() {
+    const rect = hero.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    width = rect.width;
+    height = rect.height;
+
+    canvas.width = width * dpr;
+    canvas.height = height * dpr;
+    canvas.style.width = width + 'px';
+    canvas.style.height = height + 'px';
+
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    particles = Array.from(
+      { length: Math.min(65, Math.floor(width / 18)) },
+      () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.45,
+        vy: (Math.random() - 0.5) * 0.45,
+        radius: Math.random() * 1.8 + 0.5
+      })
+    );
+  }
+
+  function animate() {
+    ctx.clearRect(0, 0, width, height);
+
+    particles.forEach((p) => {
+      p.x += p.vx;
+      p.y += p.vy;
+
+      if (p.x < 0 || p.x > width) p.vx *= -1;
+      if (p.y < 0 || p.y > height) p.vy *= -1;
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(255, 107, 97, 0.65)';
+      ctx.fill();
+    });
+
+    particles.forEach((a, i) => {
+      particles.slice(i + 1).forEach((b) => {
+        const dx = a.x - b.x;
+        const dy = a.y - b.y;
+        const distance = Math.sqrt(dx * dx + dy * dy);
+
+        if (distance < 115) {
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.strokeStyle =
+            `rgba(255, 107, 97, ${0.13 * (1 - distance / 115)})`;
+          ctx.lineWidth = 0.7;
+          ctx.stroke();
+        }
+      });
+    });
+
+    animationFrame = requestAnimationFrame(animate);
+  }
+
+  resize();
+  animate();
+
+  window.addEventListener('resize', resize);
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      cancelAnimationFrame(animationFrame);
+    } else {
+      animate();
+    }
+  });
+})();
+/* =========================================
+   PREMIUM SCROLL PROGRESS
+========================================= */
+
+(function initScrollProgress() {
+  const bar = document.createElement('div');
+  bar.className = 'scroll-progress';
+  bar.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(bar);
+
+  let ticking = false;
+
+  function updateProgress() {
+    const scrollable =
+      document.documentElement.scrollHeight - window.innerHeight;
+
+    const progress = scrollable > 0
+      ? (window.scrollY / scrollable) * 100
+      : 0;
+
+    bar.style.width = progress + '%';
+    ticking = false;
+  }
+
+  window.addEventListener('scroll', function () {
+    if (!ticking) {
+      requestAnimationFrame(updateProgress);
+      ticking = true;
+    }
+  }, { passive: true });
+
+  window.addEventListener('resize', updateProgress);
+  updateProgress();
+})();
+/* MINIMAL GLOW CURSOR */
+
+(function initMinimalCursor() {
+  if (
+    window.matchMedia('(pointer: coarse)').matches ||
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  ) return;
+
+  const cursor = document.createElement('div');
+  cursor.className = 'custom-cursor';
+  document.body.appendChild(cursor);
+
+  document.addEventListener('mousemove', function(e) {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top = e.clientY + 'px';
+  });
+
+  document.addEventListener('mouseover', function(e) {
+    cursor.classList.toggle(
+      'cursor-hover',
+      !!e.target.closest('a, button')
+    );
+  });
+})();
+/* =========================================
+   PREMIUM NUMBER COUNTER ANIMATION
+========================================= */
+
+(function initStatCounters() {
+  const counters = document.querySelectorAll('.stat-number');
+
+  if (!counters.length) return;
+
+  const observer = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+
+      const counter = entry.target;
+      const target = Number(counter.dataset.count);
+      const duration = 1800;
+      const startTime = performance.now();
+
+      function updateCounter(currentTime) {
+        const progress = Math.min(
+          (currentTime - startTime) / duration,
+          1
+        );
+
+        const easedProgress = 1 - Math.pow(1 - progress, 4);
+
+        counter.textContent = Math.floor(
+          easedProgress * target
+        );
+
+        if (progress < 1) {
+          requestAnimationFrame(updateCounter);
+        } else {
+          counter.textContent = target;
+        }
+      }
+
+      requestAnimationFrame(updateCounter);
+      observer.unobserve(counter);
+    });
+  }, {
+    threshold: 0.6
+  });
+
+  counters.forEach(counter => observer.observe(counter));
+})();
+/* =========================================
+   SKILLS SCROLL REVEAL
+========================================= */
+
+(function initSkillsReveal() {
+  const cards = document.querySelectorAll('.skill-card');
+
+  if (!cards.length) return;
+
+  if (
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+    !('IntersectionObserver' in window)
+  ) {
+    cards.forEach(card => card.classList.add('skill-visible'));
+    return;
+  }
+
+  const observer = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('skill-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.15
+  });
+
+  cards.forEach(card => observer.observe(card));
+})();
+/* =========================================
+   INTERACTIVE TIMELINE ANIMATION
+========================================= */
+
+(function initTimelineAnimation() {
+  const items = document.querySelectorAll('.tl-item');
+
+  if (!items.length) return;
+
+  if (
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+    !('IntersectionObserver' in window)
+  ) {
+    items.forEach(item => item.classList.add('is-active'));
+    return;
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-active');
+      } else {
+        entry.target.classList.remove('is-active');
+      }
+    });
+  }, {
+    threshold: 0.5
+  });
+
+  items.forEach(item => observer.observe(item));
+})();
+/* =========================================
+   PREMIUM TEXT TYPING EFFECT
+========================================= */
+
+(function initTypingEffect() {
+  const element = document.getElementById('typing-text');
+
+  if (!element) return;
+
+  const words = [
+    'Artificial Intelligence',
+    'Web Development',
+    'Full-Stack Development',
+    'Mobile App Development',
+    'Cloud Technologies'
+  ];
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    element.textContent = words[0];
+    return;
+  }
+
+  let wordIndex = 0;
+  let charIndex = 0;
+  let deleting = false;
+
+  function type() {
+    const currentWord = words[wordIndex];
+
+    if (deleting) {
+      charIndex--;
+    } else {
+      charIndex++;
+    }
+
+    element.textContent = currentWord.substring(0, charIndex);
+
+    let delay = deleting ? 45 : 85;
+
+    if (!deleting && charIndex === currentWord.length) {
+      deleting = true;
+      delay = 1500;
+    } else if (deleting && charIndex === 0) {
+      deleting = false;
+      wordIndex = (wordIndex + 1) % words.length;
+      delay = 400;
+    }
+
+    setTimeout(type, delay);
+  }
+
+  type();
+})();
+/* =========================================
+   PREMIUM 3D PROFILE IMAGE
+========================================= */
+
+(function initProfileTilt() {
+  const frame = document.querySelector('.hero__frame');
+
+  if (
+    !frame ||
+    window.matchMedia('(pointer: coarse)').matches ||
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  ) return;
+
+  frame.addEventListener('mousemove', function (e) {
+    const rect = frame.getBoundingClientRect();
+
+    const x = (e.clientX - rect.left) / rect.width;
+    const y = (e.clientY - rect.top) / rect.height;
+
+    const rotateY = (x - 0.5) * 12;
+    const rotateX = (0.5 - y) * 12;
+
+    frame.style.transform =
+      `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+  });
+
+  frame.addEventListener('mouseleave', function () {
+    frame.style.transform =
+      'perspective(900px) rotateX(0deg) rotateY(0deg)';
+  });
+})();
+/* =========================================
+   INTERACTIVE PROJECT CARD SPOTLIGHT
+========================================= */
+
+(function initProjectSpotlight() {
+  if (
+    window.matchMedia('(pointer: coarse)').matches ||
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  ) return;
+
+  document.querySelectorAll('.project').forEach(card => {
+    card.addEventListener('mousemove', e => {
+      const rect = card.getBoundingClientRect();
+
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+
+      card.style.setProperty('--mouse-x', x + 'px');
+      card.style.setProperty('--mouse-y', y + 'px');
+    });
+  });
+})();
+/* ================= PROJECT QUICK VIEW ================= */
+
+(function initProjectModal() {
+  const modal = document.getElementById('project-modal');
+  const modalBody = document.getElementById('project-modal-body');
+  const closeButton = document.getElementById('project-modal-close');
+
+  if (!modal || !modalBody || !closeButton) return;
+
+  document.querySelectorAll('.project').forEach(function (project) {
+    project.style.cursor = 'pointer';
+
+    project.addEventListener('click', function (event) {
+      if (event.target.closest('a, button')) return;
+
+      const title = project.querySelector('.project__title')?.textContent.trim() || 'Project';
+      const description = project.querySelector('.project__description')?.textContent.trim() || 'Project details';
+      const image = project.querySelector('.project__media img')?.getAttribute('src');
+
+      const links = Array.from(project.querySelectorAll('a[href]'));
+
+      const github = links.find(link =>
+        /github\.com/i.test(link.href)
+      );
+
+      const demo = links.find(link =>
+        !/github\.com/i.test(link.href) &&
+        !link.href.startsWith('mailto:')
+      );
+
+      modalBody.innerHTML = `
+        ${image ? `<img class="project-modal__image" src="${image}" alt="${title} preview">` : ''}
+        <p class="eyebrow">PROJECT DETAILS</p>
+        <h2>${title}</h2>
+        <p>${description}</p>
+        <div class="project-modal__links">
+          ${github ? `<a class="btn btn--primary" href="${github.href}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>` : ''}
+          ${demo ? `<a class="btn btn--secondary" href="${demo.href}" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>` : ''}
+        </div>
+      `;
+
+      modal.showModal();
+    });
+  });
+
+  closeButton.addEventListener('click', function () {
+    modal.close();
+  });
+
+  modal.addEventListener('click', function (event) {
+    if (event.target === modal) modal.close();
+  });
+})();
+/* ============== INTERACTIVE TERMINAL ============== */
+
+(function initDeveloperTerminal() {
+  const form = document.getElementById('terminal-form');
+  const input = document.getElementById('terminal-input');
+  const output = document.getElementById('terminal-output');
+
+  if (!form || !input || !output) return;
+
+  const commands = {
+    help: [
+      'Available commands:',
+      'about      - About Maathu',
+      'skills     - Technical skills',
+      'projects   - View projects',
+      'education  - Education details',
+      'contact    - Contact information',
+      'github     - Open GitHub profile',
+      'clear      - Clear terminal'
+    ],
+
+    about: [
+      'Name: Karunakaran Maathulan (Maathu)',
+      'Role: Software Engineering Student',
+      'Also: Freelance Website Builder',
+      'Location: Sri Lanka',
+      'Status: Open to opportunities!'
+    ],
+
+    skills: [
+      'HTML | CSS | JavaScript',
+      'Java | Kotlin | C++ | PHP',
+      'MySQL | Firebase | SQLite',
+      'Flutter | Git | GitHub'
+    ],
+
+    projects: [
+      'Featured Projects:',
+      '1. Bamboo Hut',
+      '2. Family Care',
+      '3. Safe Care',
+      '4. GlobeTrek',
+      '5. PrintXpress',
+      '6. Sweet Cupcake',
+      '7. Genius Books',
+      'Visit the Projects section for details.'
+    ],
+
+    education: [
+      'Higher Diploma in Computer Software Engineering',
+      'ICBT Campus',
+      'Currently studying: 4th Semester'
+    ],
+
+    contact: [
+      'Email: maathuwork2003@gmail.com',
+      'GitHub: github.com/maathu-24',
+      'LinkedIn: linkedin.com/in/maathu-k-180869425/'
+    ]
+  };
+
+  function addLine(text, className = '') {
+    const line = document.createElement('p');
+    line.textContent = text;
+    if (className) line.className = className;
+    output.appendChild(line);
+  }
+
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+
+    const command = input.value.trim().toLowerCase();
+    if (!command) return;
+
+    addLine('maathu@portfolio:~$ ' + command);
+
+    input.value = '';
+
+    if (command === 'clear') {
+      output.innerHTML = '';
+      return;
+    }
+
+    if (command === 'github') {
+      addLine('Opening GitHub profile...');
+      window.open('https://github.com/maathu-24', '_blank', 'noopener,noreferrer');
+      return;
+    }
+
+    if (commands[command]) {
+      commands[command].forEach(function (line) {
+        addLine(line, 'terminal-highlight');
+      });
+    } else {
+      addLine('Command not found: ' + command);
+      addLine('Type "help" to see available commands.');
+    }
+
+    output.scrollTop = output.scrollHeight;
+  });
+})();
+
+/* ============== MAATHU AI ASSISTANT ============== */
+
+(function initMaathuAI() {
+
+  const toggle = document.getElementById('ai-chat-toggle');
+  const panel = document.getElementById('ai-chat-panel');
+  const close = document.getElementById('ai-chat-close');
+  const form = document.getElementById('ai-chat-form');
+  const input = document.getElementById('ai-chat-input');
+  const messages = document.getElementById('ai-chat-messages');
+
+  if (!toggle || !panel || !close || !form || !input || !messages) return;
+
+  // OPEN CHAT
+  toggle.addEventListener('click', function () {
+    panel.classList.toggle('is-open');
+    if (panel.classList.contains('is-open')) input.focus();
+  });
+
+  // CLOSE CHAT
+  close.addEventListener('click', function () {
+    panel.classList.remove('is-open');
+  });
+
+  // ADD MESSAGE
+  function addMessage(text, type) {
+    const message = document.createElement('div');
+    message.className = 'ai-message ai-message--' + type;
+    message.textContent = text;
+
+    messages.appendChild(message);
+    messages.scrollTop = messages.scrollHeight;
+  }
+
+  // MAATHU ASSISTANT KNOWLEDGE
+  function getResponse(question) {
+
+    const q = question.toLowerCase();
+
+    if (q.includes('who') || q.includes('about') || q.includes('maathu')) {
+      return "Maathu is Karunakaran Maathulan, a Software Engineering student at ICBT Campus in Sri Lanka. He is also a freelance website builder.";
+    }
+
+    if (q.includes('skill') || q.includes('technology') || q.includes('language')) {
+      return "Maathu works with HTML, CSS, JavaScript, Java, Kotlin, C++, PHP, MySQL, Firebase, SQLite and Flutter.";
+    }
+
+    if (q.includes('project')) {
+      return "Maathu has built several projects, including Bamboo Hut, Family Care, Safe Care, GlobeTrek, PrintXpress, Sweet Cupcake and Genius Books. Explore the Projects section to learn more!";
+    }
+
+    if (q.includes('kadesmart') || q.includes('final year')) {
+      return "KadeSmart is Maathu's final-year project: an offline-first smart credit management system for small shops, built with Flutter and SQLite.";
+    }
+
+    if (q.includes('education') || q.includes('study') || q.includes('college')) {
+      return "Maathu is studying Higher Diploma in Computer Software Engineering at ICBT Campus. He is currently in the 4th semester.";
+    }
+
+    if (q.includes('contact') || q.includes('email') || q.includes('hire')) {
+      return "You can contact Maathu at maathuwork2003@gmail.com. You can also visit his Contact section or GitHub profile.";
+    }
+
+    if (q.includes('github')) {
+      return "Visit Maathu's GitHub profile: https://github.com/maathu-24";
+    }
+
+    if (q.includes('internship') || q.includes('job') || q.includes('available') || q.includes('work')) {
+      return "Maathu is open to junior, internship and remote opportunities. Please use the Contact section to get in touch.";
+    }
+
+    if (q.includes('thank')) {
+      return "You're welcome! 😊 Feel free to ask me anything else about Maathu.";
+    }
+
+    if (q.includes('hello') || q.includes('hi') || q.includes('hey')) {
+      return "Hello! 👋 Welcome to Maathu's portfolio. What would you like to know?";
+    }
+
+    return "I'm Maathu's portfolio assistant. I can answer questions about his background, skills, projects, education and contact details. Try asking: 'Show me his projects'.";
+  }
+
+  // HANDLE USER MESSAGE
+  function sendMessage(question) {
+
+    const text = question.trim();
+    if (!text) return;
+
+    addMessage(text, 'user');
+
+    const typing = document.createElement('div');
+    typing.className = 'ai-message ai-message--bot';
+    typing.textContent = 'Assistant is typing...';
+
+    messages.appendChild(typing);
+    messages.scrollTop = messages.scrollHeight;
+
+    setTimeout(function () {
+      typing.textContent = getResponse(text);
+      messages.scrollTop = messages.scrollHeight;
+    }, 650);
+  }
+
+  // FORM SUBMISSION
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+
+    const question = input.value;
+    input.value = '';
+
+    sendMessage(question);
+  });
+
+  // QUICK SUGGESTIONS
+  document.querySelectorAll('.ai-chat-suggestions button').forEach(function (button) {
+    button.addEventListener('click', function () {
+      sendMessage(button.dataset.question || button.textContent);
+    });
   });
 
 })();

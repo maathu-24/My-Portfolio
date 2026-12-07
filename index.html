@@ -89,13 +89,33 @@
     </defs>
   </svg>
 
-  <!-- Page loader (only shown when JavaScript is available) -->
-  <div class="loader" id="loader" aria-hidden="true">
-    <div class="loader__inner">
-      <span class="loader__brand">Maathu<span class="accent">.</span></span>
-      <span class="loader__bar"></span>
+  <!-- Premium Page Loader -->
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader__content">
+
+    <div class="loader__visual">
+      <div class="loader__orbit loader__orbit--one"></div>
+      <div class="loader__orbit loader__orbit--two"></div>
+
+      <div class="loader__logo">
+        <span>M</span>
+      </div>
     </div>
+
+    <div class="loader__branding">
+      <h2>MAATHU<span>.</span></h2>
+      <p>SOFTWARE ENGINEERING · WEB DEVELOPMENT</p>
+    </div>
+
+    <div class="loader__progress">
+      <div class="loader__progress-track">
+        <div class="loader__progress-fill"></div>
+      </div>
+      <span class="loader__status">INITIALIZING EXPERIENCE</span>
+    </div>
+
   </div>
+</div>
 
   <a class="skip-link" href="#main">Skip to main content</a>
 
@@ -147,24 +167,29 @@
     </a>
   </div>
 
+
   <main id="main">
 
     <!-- ===================== HERO ===================== -->
     <section class="hero" id="home" aria-labelledby="hero-title">
       <div class="container hero__grid">
         <div class="hero__content">
-          <p class="status" data-hero style="--i:0">
-            <span class="status__dot" aria-hidden="true"></span>
-            Available for work — junior, internship &amp; remote roles
-          </p>
+          
 
-          <p class="eyebrow eyebrow--plain" data-hero style="--i:1">Karunakaran Maathulan · Software Engineering Student</p>
-
+          
+<h2 class="hero__name" aria-label="Maathu">
+  <span>M</span><span>A</span><span>A</span><span>T</span><span>H</span><span>U</span><span class="accent">.</span>
+</h2>
           <h1 class="hero__title" id="hero-title" data-hero style="--i:2">
             Building digital experiences through code, <em>creativity</em> &amp; technology.
           </h1>
 
           <p class="hero__intro" data-hero style="--i:3">
+            <div class="typing-line" data-hero style="--i:3.5">
+  <span class="typing-prefix">Currently exploring</span>
+  <span class="typing-text" id="typing-text"></span>
+  <span class="typing-cursor">|</span>
+</div>
             I’m Maathu — a software engineering student and freelance website builder from Sri Lanka.
             I design and launch websites for local businesses, work across frontend, backend and mobile
             development, and I’m curious about AI and emerging technology. I enjoy turning real problems
@@ -209,6 +234,30 @@
         </figure>
       </div>
     </section>
+    <!-- PREMIUM STATISTICS SECTION -->
+<section class="stats-section" aria-label="Portfolio statistics">
+  <div class="container stats-grid">
+
+    <div class="stat-card">
+      <span class="stat-number" data-count="7">0</span>
+      <span class="stat-plus">+</span>
+      <p>Projects Built</p>
+    </div>
+
+    <div class="stat-card">
+      <span class="stat-number" data-count="3">0</span>
+      <span class="stat-plus">+</span>
+      <p>Websites Delivered</p>
+    </div>
+
+    <div class="stat-card">
+      <span class="stat-number" data-count="2">0</span>
+      <span class="stat-plus">+</span>
+      <p>Languages</p>
+    </div>
+
+  </div>
+</section>
 
     <!-- ===================== 01 ABOUT ===================== -->
     <section class="section" id="about" aria-labelledby="about-title">
@@ -265,6 +314,7 @@
         </ul>
       </div>
     </section>
+
 
     <!-- ===================== 02 SKILLS ===================== -->
     <section class="section section--alt" id="skills" aria-labelledby="skills-title">
@@ -327,6 +377,7 @@
         </div>
       </div>
     </section>
+    
 
     <!-- ===================== 03 PROJECTS ===================== -->
     <section class="section" id="projects" aria-labelledby="projects-title">
@@ -558,7 +609,7 @@
 </article>
 
 <!-- 4. GlobeTrek Adventures -->
-<article class="project" data-project="globetrek" data-category="web">
+<article class="project" data-project="globetrek" data-category="software">
 
   <div class="project__media" data-media>
     <img
@@ -735,35 +786,68 @@
               </div>
             </div>
           </article>
+<!-- 7. Genius Books -->
+<article class="project" data-project="genius-books" data-category="software">
 
-          <!-- 7. Genius Books -->
-          <article class="project" data-project="genius-books" data-category="software">
-            <<div class="project__media" data-media>
-  <img
-    src="assets/images/Genius.png"
-    alt="Genius Books Bookshop Management System"
-    class="project__image"
-    loading="lazy"
-  >
-</div>
-              <div class="project__meta"><span class="mono">07</span><span class="tag">Academic · C++ console app · 2025</span></div>
-              <h3 class="project__title">Genius Books</h3>
-              <p class="project__subtitle">Bookshop Management System</p>
-              <p class="project__desc">A menu-driven C++ application for bookshop inventory and sales, planned with flowcharts and verified with a structured test plan and user acceptance testing.</p>
-              <h4 class="project__label">Key features</h4>
-              <ul class="project__features">
-                <li>User authentication</li>
-                <li>Inventory management and sales processing</li>
-                <li>File storage with backup</li>
-                <li>Input validation and error handling</li>
-              </ul>
-              <ul class="chips chips--sm" aria-label="Technologies used"><li>C++</li><li>File I/O</li><li>Flowcharts</li></ul>
-              <div class="project__actions">
-                <a class="btn btn--outline btn--sm is-disabled" data-link="github" aria-disabled="true"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> GitHub Repository <span class="btn__soon">Soon</span></a>
-                <a class="btn btn--primary btn--sm is-disabled" data-link="demo" aria-disabled="true">Live Demo <svg class="icon" aria-hidden="true"><use href="#i-arrow-ur"/></svg> <span class="btn__soon">Soon</span></a>
-              </div>
-            </div>
-          </article>
+  <div class="project__media" data-media>
+    <img
+      src="assets/images/Genius.png"
+      alt="Genius Books Bookshop Management System"
+      class="project__image"
+      loading="lazy"
+    >
+  </div>
+
+  <div class="project__body">
+
+    <div class="project__meta">
+      <span class="mono">07</span>
+      <span class="tag">Academic · C++ console app · 2025</span>
+    </div>
+
+    <h3 class="project__title">Genius Books</h3>
+
+    <p class="project__subtitle">Bookshop Management System</p>
+
+    <p class="project__desc">
+      A menu-driven C++ application for bookshop inventory and sales,
+      planned with flowcharts and verified with a structured test plan
+      and user acceptance testing.
+    </p>
+
+    <h4 class="project__label">Key features</h4>
+
+    <ul class="project__features">
+      <li>User authentication</li>
+      <li>Inventory management and sales processing</li>
+      <li>File storage with backup</li>
+      <li>Input validation and error handling</li>
+    </ul>
+
+    <ul class="chips chips--sm" aria-label="Technologies used">
+      <li>C++</li>
+      <li>File I/O</li>
+      <li>Flowcharts</li>
+    </ul>
+
+    <div class="project__actions">
+      <a class="btn btn--outline btn--sm is-disabled"
+         data-link="github"
+         aria-disabled="true">
+        GitHub Repository
+        <span class="btn__soon">Soon</span>
+      </a>
+
+      <a class="btn btn--primary btn--sm is-disabled"
+         data-link="demo"
+         aria-disabled="true">
+        Live Demo
+        <span class="btn__soon">Soon</span>
+      </a>
+    </div>
+
+  </div>
+</article>
         </div>
       </div>
     </section>
@@ -942,30 +1026,7 @@
       </div>
     </section>
 
-    <!-- ===================== 07 EXPLORING WHAT'S NEXT ===================== -->
-    <section class="section" id="exploring" aria-labelledby="next-title">
-      <div class="container">
-        <header class="section-head reveal">
-          <p class="eyebrow"><span class="eyebrow__num">07</span> AI &amp; continuous learning</p>
-          <h2 id="next-title">Exploring What’s Next</h2>
-          <p class="section-sub">Areas I’m learning about and want to build with — an ongoing interest, not professional AI engineering experience.</p>
-        </header>
-
-        <ul class="interests">
-          <li class="interest reveal"><span class="mono">01</span><h3>Artificial Intelligence</h3><p>Understanding how intelligent systems work and where they fit into everyday software.</p></li>
-          <li class="interest reveal" style="--d:60ms"><span class="mono">02</span><h3>Machine Learning</h3><p>Learning how models improve from data, and what that means for real applications.</p></li>
-          <li class="interest reveal" style="--d:120ms"><span class="mono">03</span><h3>Generative AI</h3><p>Following how generative tools are changing the way software is designed and built.</p></li>
-          <li class="interest reveal"><span class="mono">04</span><h3>AI-powered applications</h3><p>Thinking about practical apps where AI can make ordinary tasks simpler.</p></li>
-          <li class="interest reveal" style="--d:60ms"><span class="mono">05</span><h3>Modern software engineering</h3><p>Strengthening fundamentals — architecture, testing and clean, maintainable code.</p></li>
-          <li class="interest reveal" style="--d:120ms"><span class="mono">06</span><h3>Emerging technologies</h3><p>Staying curious about new tools and platforms, and learning them quickly.</p></li>
-        </ul>
-
-        <blockquote class="ambition reveal">
-          <p>My ambition is to combine solid software engineering with AI — building practical applications that use intelligence to solve everyday problems.</p>
-        </blockquote>
-      </div>
-    </section>
-
+ 
     <!-- ===================== 08 ACHIEVEMENTS & PERSONAL SKILLS ===================== -->
     <section class="section section--alt" id="achievements" aria-labelledby="ach-title">
       <div class="container">
@@ -1163,7 +1224,22 @@
     </div>
   </div>
 </section>
+<!-- PROJECT QUICK VIEW POPUP -->
+<dialog class="project-modal" id="project-modal">
+  <div class="project-modal__content">
+    <button class="project-modal__close"
+            id="project-modal-close"
+            type="button"
+            aria-label="Close popup">
+      &times;
+    </button>
 
+    <div id="project-modal-body"></div>
+  </div>
+</dialog>
+
+
+</main>
   <!-- ===================== FOOTER ===================== -->
 <footer class="site-footer">
   <div class="container footer__inner">
@@ -1185,10 +1261,98 @@
   </div>
 </footer>
 
-<button class="to-top" id="to-top" type="button" aria-label="Back to top">
-  <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg>
+<button class="to-top" id="to-top" type="button"
+        aria-label="Back to top"
+        onclick="window.scrollTo({top: 0, behavior: 'smooth'});">
+  <svg class="icon" aria-hidden="true">
+    <use href="#i-arrow-up"/>
+  </svg>
 </button>
 
 <script src="script.js" defer></script>
+
+<!-- INTERACTIVE DEVELOPER TERMINAL -->
+<section class="terminal-section" id="terminal">
+  <div class="container">
+    <div class="terminal-heading">
+      <p class="eyebrow">INTERACTIVE EXPERIENCE</p>
+      <h2>Developer <span class="accent">Terminal.</span></h2>
+      <p>Explore my portfolio using terminal commands.</p>
+    </div>
+
+    <div class="terminal-window">
+      <div class="terminal-topbar">
+        <div class="terminal-dots">
+          <span></span><span></span><span></span>
+        </div>
+        <span>maathu@portfolio ~ terminal</span>
+      </div>
+
+      <div class="terminal-output" id="terminal-output">
+        <p>Welcome to Maathu's Developer Terminal!</p>
+        <p>Type <span class="terminal-highlight">help</span> to see available commands.</p>
+      </div>
+
+      <form class="terminal-input-area" id="terminal-form">
+        <label for="terminal-input">
+          <span>maathu@portfolio:~$</span>
+        </label>
+        <input
+          id="terminal-input"
+          type="text"
+          placeholder="Type a command..."
+          autocomplete="off"
+          spellcheck="false"
+        >
+      </form>
+    </div>
+  </div>
+</section>
+<!-- MAATHU AI ASSISTANT -->
+
+<div class="ai-chat-widget" id="ai-chat-widget">
+
+  <button class="ai-chat-toggle" id="ai-chat-toggle" aria-label="Open AI Assistant">
+    <span>✦</span>
+  </button>
+
+  <div class="ai-chat-panel" id="ai-chat-panel">
+
+    <div class="ai-chat-header">
+      <div>
+        <span class="ai-status-dot"></span>
+        <strong>Maathu AI Assistant</strong>
+        <p>Portfolio Virtual Assistant</p>
+      </div>
+
+      <button id="ai-chat-close" aria-label="Close chat">&times;</button>
+    </div>
+
+    <div class="ai-chat-messages" id="ai-chat-messages">
+      <div class="ai-message ai-message--bot">
+        Hi! 👋 I'm Maathu's virtual assistant.
+        Ask me about his skills, projects or education!
+      </div>
+    </div>
+
+    <div class="ai-chat-suggestions">
+      <button type="button" data-question="Who is Maathu?">About Maathu</button>
+      <button type="button" data-question="Show me his projects">Projects</button>
+      <button type="button" data-question="What are his skills?">Skills</button>
+    </div>
+
+    <form class="ai-chat-form" id="ai-chat-form">
+      <input
+        type="text"
+        id="ai-chat-input"
+        placeholder="Ask me anything..."
+        autocomplete="off"
+        required
+      >
+      <button type="submit" aria-label="Send message">➤</button>
+    </form>
+
+  </div>
+</div>
 </body>
 </html>
